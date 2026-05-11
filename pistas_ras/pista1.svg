@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1000 1000">
+            <rect width="1000" height="1000" fill="#fff" />
+
+            <!-- Header -->
+            <image href="../Logos/logo_fi.png" x="20" y="10" width="180" height="52" preserveAspectRatio="xMinYMid meet" />
+            <image href="../Logos/logo_ras.png" x="220" y="10" width="200" height="52" preserveAspectRatio="xMinYMid meet" />
+            <text x="980" y="35" text-anchor="end" font-family="Arial" font-size="14" fill="#1a2744"
+                font-weight="bold">Pista 1 — Espiral de Estadio</text>
+            <text x="980" y="52" text-anchor="end" font-family="Arial" font-size="11" fill="#999">100 × 100 cm</text>
+
+            <!-- ═══ PISTA: Espiral Mixta (Rectas y Semicírculos) ═══ -->
+            <path d="
+                M 200 900
+                L 200 400
+                A 300 300 0 0 1 800 400
+                L 800 700
+                A 200 200 0 0 1 400 700
+                L 400 400
+                A 100 100 0 0 1 600 400
+                L 600 700
+                A 50 50 0 0 1 500 700
+                L 500 500
+            " fill="none" stroke="#000" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- ═══ MARCADORES ═══ -->
+            <!-- START: Cuadrado rojo en el inicio del recorrido -->
+            <rect x="160" y="860" width="80" height="80" fill="#ef4444" rx="4" />
+            <text x="200" y="915" text-anchor="middle" fill="#fff" font-family="Arial" font-size="32"
+                font-weight="bold">S</text>
+
+            <!-- GOAL: Círculo verde en el centro exacto de la pista -->
+            <circle cx="500" cy="500" r="45" fill="#22c55e" />
+            <text x="500" y="515" text-anchor="middle" fill="#fff" font-family="Arial" font-size="36"
+                font-weight="bold">G</text>
+
+            <!-- Logo omnic y SRA -->
+            <text x="830" y="955" text-anchor="end" font-family="Arial" font-size="9" fill="#bbb">SRA UdeC</text>
+            <text x="920" y="955" text-anchor="end" font-family="Arial" font-size="10" fill="#999"
+                font-weight="bold">U01</text>
+
+            <!-- Footer -->
+            <text x="20" y="990" font-family="Arial" font-size="9" fill="#ccc">SRA-001 · Sociedad de Robótica ·
+                Universidad de Concepción</text>
+        </svg>

@@ -1,0 +1,3 @@
+@echo off
+echo Preparando exportacion a PDF...
+powershell -ExecutionPolicy Bypass -File "%~dp0Exportar_Todo_A_PDF.ps1"

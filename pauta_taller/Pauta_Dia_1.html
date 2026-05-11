@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pauta de Evaluación - Día 1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f8fafc; color: #1e293b; margin: 0; padding: 40px; }
+        .container { max-width: 950px; margin: 0 auto; background: white; padding: 50px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .header-imgs { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 3px solid #00979D; padding-bottom: 15px; }
+        .header-imgs img { height: 60px; object-fit: contain; }
+        .title-section { text-align: center; margin-bottom: 30px; }
+        h1 { color: #1e293b; margin: 0; font-size: 26px; }
+        h3 { color: #64748b; margin-top: 5px; font-weight: 400; }
+        h2 { color: #E47128; margin-top: 40px; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; }
+        .student-info { border: 1px solid #cbd5e1; padding: 20px; border-radius: 8px; background: #f8fafc; margin-bottom: 30px; }
+        .student-info p { margin: 10px 0; font-size: 15px; }
+        code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #0f172a; font-family: monospace; font-size: 14px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 30px; font-size: 14px; }
+        th, td { padding: 12px; text-align: left; border: 1px solid #cbd5e1; line-height: 1.5; }
+        th { background-color: #f1f5f9; color: #1e293b; font-weight: 600; text-align: center; }
+        .pts-3 { color: #16a34a; }
+        .pts-2 { color: #d97706; }
+        .pts-0 { color: #dc2626; }
+        .question-box { margin-bottom: 25px; }
+        .line { border-bottom: 1px solid #94a3b8; height: 30px; margin-top: 10px; }
+        .signature { margin-top: 60px; text-align: center; width: 300px; float: right; }
+        .signature-line { border-top: 1px solid #1e293b; padding-top: 10px; margin-top: 40px; font-weight: 600; }
+        .clearfix::after { content: ""; clear: both; display: table; }
+        @media print {
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            @page { size: A4; margin: 20mm; }
+            body { padding: 0; margin: 0; background-color: #ffffff; }
+            .container { box-shadow: none; max-width: 100%; padding: 0; }
+            table { page-break-inside: auto; }
+            tr { page-break-inside: avoid; page-break-after: auto; }
+            h2, h3 { page-break-after: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container clearfix">
+        <div class="header-imgs">
+            <img src="../Logos/logo_fi.png" alt="FI Logo">
+            <img src="../Logos/logo_ras.png" alt="RAS Logo">
+        </div>
+        <div class="title-section">
+            <h1>Instrumento de Evaluación Práctica</h1>
+            <h3>Bootcamp de Robótica Autónoma: Operación IROH</h3>
+        </div>
+        
+        <div class="student-info">
+            <p><strong>Nombres del Equipo:</strong> ____________________________________________________________________</p>
+            <p><strong>Fecha:</strong> ___/___/2026 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Mesa/Robot N°:</strong> _______ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Puntaje Total Obtenido:</strong> _____ / 24 pts</p>
+            <p><strong>Instructor Evaluador:</strong> _________________________________________________________________</p>
+        </div>
+
+        <h2>Laboratorio 1: Navegación Ciega en Espiral</h2>
+        
+        <h3>I. Instrucciones Generales</h3>
+        <ul style="font-size: 14px; line-height: 1.6; color: #334155;">
+            <li>El equipo dispone de <strong>45 minutos</strong> para programar y calibrar el comportamiento del robot.</li>
+            <li>El objetivo es recorrer la Pista 1 utilizando únicamente el método "Dead Reckoning" (tiempos y velocidades).</li>
+            <li>Está <strong>estrictamente prohibido</strong> utilizar condicionales lógicos o sensores en este laboratorio.</li>
+            <li>Se evaluará la exactitud del trayecto, la calidad del código fuente y el análisis físico.</li>
+        </ul>
+
+        <h3>II. Rúbrica de Desempeño Físico (12 pts)</h3>
+        <table>
+            <tr>
+                <th style="width: 25%;">Criterio</th>
+                <th class="pts-3" style="width: 25%;">Logrado (3 pts)</th>
+                <th class="pts-2" style="width: 25%;">Parcialmente (2 pts)</th>
+                <th class="pts-0" style="width: 25%;">No Logrado (0 pts)</th>
+            </tr>
+            <tr>
+                <td><strong>1. Arranque y Setup</strong></td>
+                <td>Usa correctamente el bloque <code>setup()</code> para que la secuencia se ejecute una sola vez tras encender.</td>
+                <td>Usa <code>setup()</code> pero el robot repite la rutina ocasionalmente por reinicios o bucles mal cerrados.</td>
+                <td>Coloca la rutina en el <code>loop()</code>, haciendo que el robot repita infinitamente el laberinto.</td>
+            </tr>
+            <tr>
+                <td><strong>2. Calibración Rectilínea</strong></td>
+                <td>Avanza en línea recta calibrando diferencias mecánicas de los motores con velocidades asimétricas (ej. 80 y 78).</td>
+                <td>Avanza pero se desvía visiblemente, requiriendo reacomodo manual leve por parte del equipo.</td>
+                <td>El robot gira en círculos o se desvía críticamente por falta de calibración de motores.</td>
+            </tr>
+            <tr>
+                <td><strong>3. Giros Precisos</strong></td>
+                <td>Logra giros suaves ajustando la velocidad de cada rueda y el tiempo <code>pausa()</code> para copiar las curvas.</td>
+                <td>Realiza giros bruscos en el propio eje que desestabilizan el trayecto en las secciones curvas.</td>
+                <td>El robot gira hacia el lado incorrecto o no logra ejecutar el comando de giro.</td>
+            </tr>
+            <tr>
+                <td><strong>4. Llegada a Meta</strong></td>
+                <td>El robot se detiene limpiamente dentro de la zona verde y ejecuta <code>finPrograma()</code> para cortar energía.</td>
+                <td>El robot llega a la zona verde pero choca o se pasa de largo antes de frenar.</td>
+                <td>El robot se sale de la pista prematuramente.</td>
+            </tr>
+        </table>
+
+        <h3>III. Buenas Prácticas de Programación (6 pts)</h3>
+        <table>
+            <tr>
+                <th style="width: 33%;">Criterio</th>
+                <th style="width: 33%;">Cumple (2 pts)</th>
+                <th style="width: 33%;">No Cumple (0 pts)</th>
+            </tr>
+            <tr>
+                <td><strong>Orden y Comentarios</strong></td>
+                <td>El código está correctamente indentado y posee comentarios (<code>//</code>) explicando qué hace cada bloque de tiempo.</td>
+                <td>Código caótico, sin sangrías o sin comentarios legibles.</td>
+            </tr>
+            <tr>
+                <td><strong>Declaración de Variables</strong></td>
+                <td>Usa variables de tipo <code>int</code> para definir los tiempos (ej. <code>int tiempoGiro = 500;</code>) en lugar de números duros repetidos.</td>
+                <td>Escribe los números crudos directamente en cada <code>pausa()</code>, dificultando ajustes rápidos.</td>
+            </tr>
+            <tr>
+                <td><strong>Llamadas al Hardware</strong></td>
+                <td>Llama a <code>inicializarMovimiento()</code> al inicio del setup. Sintaxis perfecta.</td>
+                <td>Olvida inicializar hardware o presenta errores recurrentes de punto y coma (<code>;</code>).</td>
+            </tr>
+        </table>
+
+        <h3>IV. Análisis Teórico (6 pts)</h3>
+        <div class="question-box">
+            <p><strong>1. ¿Por qué el robot no gira exactamente los mismos grados si probamos el mismo código en una mesa lisa vs. la lona impresa? (3 pts)</strong></p>
+            <div class="line"></div><div class="line"></div>
+        </div>
+        <div class="question-box">
+            <p><strong>2. Si la batería cae al 50% de su capacidad, ¿cómo afecta esto a la rutina que programaron basada en tiempos? (3 pts)</strong></p>
+            <div class="line"></div><div class="line"></div>
+        </div>
+
+        <div class="signature">
+            <div class="signature-line">Firma del Instructor Evaluador</div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pauta de Evaluación - Día 5</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f8fafc; color: #1e293b; margin: 0; padding: 40px; }
+        .container { max-width: 950px; margin: 0 auto; background: white; padding: 50px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .header-imgs { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 3px solid #00979D; padding-bottom: 15px; }
+        .header-imgs img { height: 60px; object-fit: contain; }
+        .title-section { text-align: center; margin-bottom: 30px; }
+        h1 { color: #1e293b; margin: 0; font-size: 26px; }
+        h3 { color: #64748b; margin-top: 5px; font-weight: 400; }
+        h2 { color: #E47128; margin-top: 40px; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; }
+        .student-info { border: 1px solid #cbd5e1; padding: 20px; border-radius: 8px; background: #f8fafc; margin-bottom: 30px; }
+        .student-info p { margin: 10px 0; font-size: 15px; }
+        code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #0f172a; font-family: monospace; font-size: 14px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 30px; font-size: 14px; }
+        th, td { padding: 12px; text-align: left; border: 1px solid #cbd5e1; line-height: 1.5; }
+        th { background-color: #f1f5f9; color: #1e293b; font-weight: 600; text-align: center; }
+        .pts-3 { color: #16a34a; }
+        .pts-2 { color: #d97706; }
+        .pts-0 { color: #dc2626; }
+        .question-box { margin-bottom: 25px; }
+        .line { border-bottom: 1px solid #94a3b8; height: 30px; margin-top: 10px; }
+        .signature { margin-top: 60px; text-align: center; width: 300px; float: right; }
+        .signature-line { border-top: 1px solid #1e293b; padding-top: 10px; margin-top: 40px; font-weight: 600; }
+        .clearfix::after { content: ""; clear: both; display: table; }
+        @media print {
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            @page { size: A4; margin: 20mm; }
+            body { padding: 0; margin: 0; background-color: #ffffff; }
+            .container { box-shadow: none; max-width: 100%; padding: 0; }
+            table { page-break-inside: auto; }
+            tr { page-break-inside: avoid; page-break-after: auto; }
+            h2, h3 { page-break-after: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container clearfix">
+        <div class="header-imgs">
+            <img src="../Logos/logo_fi.png" alt="FI Logo">
+            <img src="../Logos/logo_ras.png" alt="RAS Logo">
+        </div>
+        <div class="title-section">
+            <h1>Instrumento de Evaluación Práctica</h1>
+            <h3>Bootcamp de Robótica Autónoma: Operación IROH</h3>
+        </div>
+        
+        <div class="student-info">
+            <p><strong>Nombres del Equipo:</strong> ____________________________________________________________________</p>
+            <p><strong>Fecha:</strong> ___/___/2026 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Mesa/Robot N°:</strong> _______ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Puntaje Total Obtenido:</strong> _____ / 24 pts</p>
+            <p><strong>Instructor Evaluador:</strong> _________________________________________________________________</p>
+        </div>
+
+        <h2>Laboratorio 5: El Gran Desafío Autónomo</h2>
+        
+        <h3>I. Instrucciones Generales</h3>
+        <ul style="font-size: 14px; line-height: 1.6; color: #334155;">
+            <li>Evaluación Final: El equipo dispone de <strong>90 minutos</strong>.</li>
+            <li>Integración total: Deben funcionar simultáneamente los sensores Infrarrojos (para piso) y Ultrasónicos (radar 3D).</li>
+            <li>El robot correrá sobre la fusión de las Pistas 5 y 6. Deberá aplicar Histéresis para eliminar vibraciones en la línea y evitar de manera ininterrumpida obstáculos sorpresa en el recorrido.</li>
+        </ul>
+
+        <h3>II. Rúbrica de Desempeño Físico (12 pts)</h3>
+        <table>
+            <tr>
+                <th style="width: 25%;">Criterio</th>
+                <th class="pts-3" style="width: 25%;">Logrado (3 pts)</th>
+                <th class="pts-2" style="width: 25%;">Parcialmente (2 pts)</th>
+                <th class="pts-0" style="width: 25%;">No Logrado (0 pts)</th>
+            </tr>
+            <tr>
+                <td><strong>1. Teoría de Histéresis</strong></td>
+                <td>Implementa 2 umbrales distintos y almacena el "estado anterior" para mitigar al 100% el temblor (Jittering) de la línea negra/blanca.</td>
+                <td>Logra implementar variables de estado, pero la lógica de la Histéresis tiene fallas matemáticas y el robot tiembla algo.</td>
+                <td>No hay histéresis. Usa un umbral crudo causando vibración incesante.</td>
+            </tr>
+            <tr>
+                <td><strong>2. Fusión Algorítmica</strong></td>
+                <td>Fusiona de forma excelente el seguimiento con evasión. El radar (Prioridad 1) domina sobre la línea (Prioridad 2) limpiamente.</td>
+                <td>Fusiona ambos, pero se generan pausas o atascos donde ambos algoritmos compiten por el control del hardware.</td>
+                <td>El código de seguimiento de línea anula completamente al radar, o viceversa.</td>
+            </tr>
+            <tr>
+                <td><strong>3. No-Bloqueo de Hardware</strong></td>
+                <td>El código base carece de bucles internos (<code>while</code>) que congelen al robot. Lee el entorno a cientos de Hertz sin ceguera artificial.</td>
+                <td>Usa pausas que cegan parcialmente al robot, haciendo que choque con obstáculos repentinos.</td>
+                <td>Inyecta bucles infinitos por accidente, perdiendo el control del procesador central.</td>
+            </tr>
+            <tr>
+                <td><strong>4. Resolución del Gran Desafío</strong></td>
+                <td>El robot completa toda la trayectoria de las pistas 5 y 6, cruzando bifurcaciones ortogonales y esquivando bloqueos exitosamente.</td>
+                <td>Supera más de la mitad del recorrido pero requiere intervención humana externa para desencallarlo de algún cruce complejo.</td>
+                <td>El robot falla en el primer cuarto del trayecto y colapsa lógicamente ante múltiples inputs.</td>
+            </tr>
+        </table>
+
+        <h3>III. Buenas Prácticas de Programación (6 pts)</h3>
+        <table>
+            <tr>
+                <th style="width: 33%;">Criterio</th>
+                <th style="width: 33%;">Cumple (2 pts)</th>
+                <th style="width: 33%;">No Cumple (0 pts)</th>
+            </tr>
+            <tr>
+                <td><strong>Arquitectura Modular</strong></td>
+                <td>Utiliza jerarquía limpia. El <code>if</code> ultrasónico abarca el comportamiento de evasión, y el <code>else</code> contiene el seguidor de línea de histéresis.</td>
+                <td>Estructura confusa, espagueti lógico o repetición masiva de código de motores.</td>
+            </tr>
+            <tr>
+                <td><strong>Optimización de Umbrales</strong></td>
+                <td>Configura matemáticamente la amplitud de la banda de histéresis acorde a la luz ambiental, no con números al azar.</td>
+                <td>Números ingresados arbitrariamente que no responden al entorno real ni demuestran calibración.</td>
+            </tr>
+            <tr>
+                <td><strong>Limpieza Final</strong></td>
+                <td>El equipo remueve o comenta (<code>//</code>) todos los bloqueos de depuración serial o LCD innecesarios que restaban procesamiento al loop final.</td>
+                <td>Deja impresiones Seriales masivas que sobrecargan el CPU y ralentizan mecánicamente al robot.</td>
+            </tr>
+        </table>
+
+        <h3>IV. Análisis Teórico (6 pts)</h3>
+        <div class="question-box">
+            <p><strong>1. ¿Por qué implementar "Histéresis" ayuda a ahorrar batería y vida útil de los motores comparado con un Seguidor de Línea de "Umbral Simple"? (3 pts)</strong></p>
+            <div class="line"></div><div class="line"></div>
+        </div>
+        <div class="question-box">
+            <p><strong>2. En sistemas integrados complejos, ¿Por qué un sensor de seguridad anticolisión (Ultrasónico) debe ser programado SIEMPRE antes que el sensor de navegación (Infrarrojo) en la cadena de código? (3 pts)</strong></p>
+            <div class="line"></div><div class="line"></div>
+        </div>
+
+        <div class="signature">
+            <div class="signature-line">Firma del Instructor Evaluador</div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pauta de Evaluación - Día 2</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f8fafc; color: #1e293b; margin: 0; padding: 40px; }
+        .container { max-width: 950px; margin: 0 auto; background: white; padding: 50px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .header-imgs { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 3px solid #00979D; padding-bottom: 15px; }
+        .header-imgs img { height: 60px; object-fit: contain; }
+        .title-section { text-align: center; margin-bottom: 30px; }
+        h1 { color: #1e293b; margin: 0; font-size: 26px; }
+        h3 { color: #64748b; margin-top: 5px; font-weight: 400; }
+        h2 { color: #E47128; margin-top: 40px; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; }
+        .student-info { border: 1px solid #cbd5e1; padding: 20px; border-radius: 8px; background: #f8fafc; margin-bottom: 30px; }
+        .student-info p { margin: 10px 0; font-size: 15px; }
+        code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #0f172a; font-family: monospace; font-size: 14px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 30px; font-size: 14px; }
+        th, td { padding: 12px; text-align: left; border: 1px solid #cbd5e1; line-height: 1.5; }
+        th { background-color: #f1f5f9; color: #1e293b; font-weight: 600; text-align: center; }
+        .pts-3 { color: #16a34a; }
+        .pts-2 { color: #d97706; }
+        .pts-0 { color: #dc2626; }
+        .question-box { margin-bottom: 25px; }
+        .line { border-bottom: 1px solid #94a3b8; height: 30px; margin-top: 10px; }
+        .signature { margin-top: 60px; text-align: center; width: 300px; float: right; }
+        .signature-line { border-top: 1px solid #1e293b; padding-top: 10px; margin-top: 40px; font-weight: 600; }
+        .clearfix::after { content: ""; clear: both; display: table; }
+        @media print {
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            @page { size: A4; margin: 20mm; }
+            body { padding: 0; margin: 0; background-color: #ffffff; }
+            .container { box-shadow: none; max-width: 100%; padding: 0; }
+            table { page-break-inside: auto; }
+            tr { page-break-inside: avoid; page-break-after: auto; }
+            h2, h3 { page-break-after: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container clearfix">
+        <div class="header-imgs">
+            <img src="../Logos/logo_fi.png" alt="FI Logo">
+            <img src="../Logos/logo_ras.png" alt="RAS Logo">
+        </div>
+        <div class="title-section">
+            <h1>Instrumento de Evaluación Práctica</h1>
+            <h3>Bootcamp de Robótica Autónoma: Operación IROH</h3>
+        </div>
+        
+        <div class="student-info">
+            <p><strong>Nombres del Equipo:</strong> ____________________________________________________________________</p>
+            <p><strong>Fecha:</strong> ___/___/2026 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Mesa/Robot N°:</strong> _______ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Puntaje Total Obtenido:</strong> _____ / 24 pts</p>
+            <p><strong>Instructor Evaluador:</strong> _________________________________________________________________</p>
+        </div>
+
+        <h2>Laboratorio 2: Evasión de Colisión Interactiva</h2>
+        
+        <h3>I. Instrucciones Generales</h3>
+        <ul style="font-size: 14px; line-height: 1.6; color: #334155;">
+            <li>El equipo dispone de <strong>45 minutos</strong> para implementar lógica condicional.</li>
+            <li>El robot debe interactuar con la Pista 2 (Intersecciones Circulares), evitando a toda costa caer en los bordes o fosos negros centrales.</li>
+            <li>El ciclo principal (<code>loop()</code>) debe ser reactivo; el comportamiento debe derivarse exclusivamente de lecturas de sensores digitales en tiempo real.</li>
+        </ul>
+
+        <h3>II. Rúbrica de Desempeño Físico (12 pts)</h3>
+        <table>
+            <tr>
+                <th style="width: 25%;">Criterio</th>
+                <th class="pts-3" style="width: 25%;">Logrado (3 pts)</th>
+                <th class="pts-2" style="width: 25%;">Parcialmente (2 pts)</th>
+                <th class="pts-0" style="width: 25%;">No Logrado (0 pts)</th>
+            </tr>
+            <tr>
+                <td><strong>1. Extracción de Datos</strong></td>
+                <td>Almacena los valores de los sensores infrarrojos en variables booleanas claramente nombradas antes de evaluar.</td>
+                <td>Lee los sensores en duro dentro de los paréntesis del <code>if</code>, sin crear variables intermedias.</td>
+                <td>No logra obtener datos del sensor ni vincularlos a variables.</td>
+            </tr>
+            <tr>
+                <td><strong>2. Lógica Condicional</strong></td>
+                <td>Estructura perfectamente el <code>if (estadoSensor == false)</code> para detectar el color negro y <code>else</code> para avanzar seguro.</td>
+                <td>El código compila pero el robot avanza en negro y retrocede en blanco (lógica invertida).</td>
+                <td>Falla en la estructuración de llaves <code>{}</code> o sentencias lógicas.</td>
+            </tr>
+            <tr>
+                <td><strong>3. Maniobra de Escape</strong></td>
+                <td>Al tocar negro, frena agresivamente, retrocede para alejarse del peligro y gira para retomar rumbo.</td>
+                <td>Al detectar negro simplemente frena o gira, arriesgando una colisión parcial.</td>
+                <td>El robot detecta el obstáculo virtual pero la maniobra física programada es deficiente y cae.</td>
+            </tr>
+            <tr>
+                <td><strong>4. Combate contra la Inercia</strong></td>
+                <td>El robot viaja a una velocidad prudente que permite que el microprocesador intercepte el cambio de color a tiempo.</td>
+                <td>El robot reacciona, pero la velocidad genera tanta inercia que ocasionalmente se sale antes de frenar.</td>
+                <td>Velocidad al máximo; el procesamiento no alcanza a detener físicamente la masa del robot.</td>
+            </tr>
+        </table>
+
+        <h3>III. Buenas Prácticas de Programación (6 pts)</h3>
+        <table>
+            <tr>
+                <th style="width: 33%;">Criterio</th>
+                <th style="width: 33%;">Cumple (2 pts)</th>
+                <th style="width: 33%;">No Cumple (0 pts)</th>
+            </tr>
+            <tr>
+                <td><strong>Nombres Semánticos</strong></td>
+                <td>Nombra variables con sentido (ej. <code>bool veoPared = ...</code> en lugar de <code>bool x = ...</code>).</td>
+                <td>Usa nombres confusos, letras sueltas o no usa variables booleanas.</td>
+            </tr>
+            <tr>
+                <td><strong>Uso de Hardware</strong></td>
+                <td>Inicializa sensores de manera correcta en el <code>setup()</code> para habilitar las lecturas digitales.</td>
+                <td>Olvida la inicialización provocando lecturas fantasma o hardware sordo.</td>
+            </tr>
+            <tr>
+                <td><strong>Eficiencia del Loop</strong></td>
+                <td>El <code>loop()</code> corre fluido, sin <code>pausa()</code> largas en el estado natural de avance, permitiendo lectura continua.</td>
+                <td>Agrega pausas injustificadas en el avance que "cegan" al robot por intervalos de tiempo.</td>
+            </tr>
+        </table>
+
+        <h3>IV. Análisis Teórico (6 pts)</h3>
+        <div class="question-box">
+            <p><strong>1. ¿Por qué el sensor infrarrojo retorna un "1" (true) en el blanco y "0" (false) en el negro profundo? (3 pts)</strong></p>
+            <div class="line"></div><div class="line"></div>
+        </div>
+        <div class="question-box">
+            <p><strong>2. ¿Qué sucedería físicamente si la instrucción dentro de su <code>if</code> demora 2 segundos completos en ejecutarse (por múltiples pausas largas)? (3 pts)</strong></p>
+            <div class="line"></div><div class="line"></div>
+        </div>
+
+        <div class="signature">
+            <div class="signature-line">Firma del Instructor Evaluador</div>
+        </div>
+    </div>
+</body>
+</html>

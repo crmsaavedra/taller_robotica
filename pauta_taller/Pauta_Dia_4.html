@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pauta de Evaluación - Día 4</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f8fafc; color: #1e293b; margin: 0; padding: 40px; }
+        .container { max-width: 950px; margin: 0 auto; background: white; padding: 50px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .header-imgs { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 3px solid #00979D; padding-bottom: 15px; }
+        .header-imgs img { height: 60px; object-fit: contain; }
+        .title-section { text-align: center; margin-bottom: 30px; }
+        h1 { color: #1e293b; margin: 0; font-size: 26px; }
+        h3 { color: #64748b; margin-top: 5px; font-weight: 400; }
+        h2 { color: #E47128; margin-top: 40px; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; }
+        .student-info { border: 1px solid #cbd5e1; padding: 20px; border-radius: 8px; background: #f8fafc; margin-bottom: 30px; }
+        .student-info p { margin: 10px 0; font-size: 15px; }
+        code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #0f172a; font-family: monospace; font-size: 14px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 30px; font-size: 14px; }
+        th, td { padding: 12px; text-align: left; border: 1px solid #cbd5e1; line-height: 1.5; }
+        th { background-color: #f1f5f9; color: #1e293b; font-weight: 600; text-align: center; }
+        .pts-3 { color: #16a34a; }
+        .pts-2 { color: #d97706; }
+        .pts-0 { color: #dc2626; }
+        .question-box { margin-bottom: 25px; }
+        .line { border-bottom: 1px solid #94a3b8; height: 30px; margin-top: 10px; }
+        .signature { margin-top: 60px; text-align: center; width: 300px; float: right; }
+        .signature-line { border-top: 1px solid #1e293b; padding-top: 10px; margin-top: 40px; font-weight: 600; }
+        .clearfix::after { content: ""; clear: both; display: table; }
+        @media print {
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            @page { size: A4; margin: 20mm; }
+            body { padding: 0; margin: 0; background-color: #ffffff; }
+            .container { box-shadow: none; max-width: 100%; padding: 0; }
+            table { page-break-inside: auto; }
+            tr { page-break-inside: avoid; page-break-after: auto; }
+            h2, h3 { page-break-after: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container clearfix">
+        <div class="header-imgs">
+            <img src="../Logos/logo_fi.png" alt="FI Logo">
+            <img src="../Logos/logo_ras.png" alt="RAS Logo">
+        </div>
+        <div class="title-section">
+            <h1>Instrumento de Evaluación Práctica</h1>
+            <h3>Bootcamp de Robótica Autónoma: Operación IROH</h3>
+        </div>
+        
+        <div class="student-info">
+            <p><strong>Nombres del Equipo:</strong> ____________________________________________________________________</p>
+            <p><strong>Fecha:</strong> ___/___/2026 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Mesa/Robot N°:</strong> _______ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Puntaje Total Obtenido:</strong> _____ / 24 pts</p>
+            <p><strong>Instructor Evaluador:</strong> _________________________________________________________________</p>
+        </div>
+
+        <h2>Laboratorio 4: Callejón de la Decisión</h2>
+        
+        <h3>I. Instrucciones Generales</h3>
+        <ul style="font-size: 14px; line-height: 1.6; color: #334155;">
+            <li>El equipo dispone de <strong>60 minutos</strong>.</li>
+            <li>En la Pista 4 (Bifurcación), un camino tendrá un bloque y el otro estará libre.</li>
+            <li>El robot debe avanzar, frenar de emergencia a 15 cm del bloque central, escanear con el servo a Izquierda y Derecha, comparar ambas lecturas matemáticamente y girar por el camino libre.</li>
+        </ul>
+
+        <h3>II. Rúbrica de Desempeño Físico (12 pts)</h3>
+        <table>
+            <tr>
+                <th style="width: 25%;">Criterio</th>
+                <th class="pts-3" style="width: 25%;">Logrado (3 pts)</th>
+                <th class="pts-2" style="width: 25%;">Parcialmente (2 pts)</th>
+                <th class="pts-0" style="width: 25%;">No Logrado (0 pts)</th>
+            </tr>
+            <tr>
+                <td><strong>1. Detección Frontal</strong></td>
+                <td>Monitorea el sonar constantemente y frena deteniendo sus motores exactamente a <code>&lt; 15 cm</code> del obstáculo.</td>
+                <td>Logra frenar pero a distancias irregulares o requiriendo pausas muy bruscas.</td>
+                <td>Choca sistemáticamente contra el obstáculo central.</td>
+            </tr>
+            <tr>
+                <td><strong>2. Uso de Actuador Servo</strong></td>
+                <td>Envía instrucciones en grados exactos (ej. 45° y 135°) dando tiempo mecánico para que la cabeza gire.</td>
+                <td>Envía la señal pero no otorga <code>pausa()</code> para que el servo alcance a moverse antes de escanear.</td>
+                <td>El cabezal del radar no gira en lo absoluto.</td>
+            </tr>
+            <tr>
+                <td><strong>3. Almacenamiento en Memoria</strong></td>
+                <td>Guarda las 2 lecturas obtenidas en dos variables temporales limpias (ej. <code>distDer</code> y <code>distIzq</code>).</td>
+                <td>Sobreescribe las variables sin querer o confunde los valores al almacenar.</td>
+                <td>Intenta escanear y evaluar simultáneamente sin guardar datos en RAM.</td>
+            </tr>
+            <tr>
+                <td><strong>4. Decisión Matemática</strong></td>
+                <td>Usa correctamente el operador <code>&gt;</code> para comparar las variables y fuerza un giro de escape hacia la vía libre.</td>
+                <td>El bloque comparativo funciona, pero la maniobra de giro programada es escasa o hacia el lado opuesto.</td>
+                <td>El robot se queda paralizado tras el escaneo o toma la decisión aleatoriamente.</td>
+            </tr>
+        </table>
+
+        <h3>III. Buenas Prácticas de Programación (6 pts)</h3>
+        <table>
+            <tr>
+                <th style="width: 33%;">Criterio</th>
+                <th style="width: 33%;">Cumple (2 pts)</th>
+                <th style="width: 33%;">No Cumple (0 pts)</th>
+            </tr>
+            <tr>
+                <td><strong>Reinicio de Estado</strong></td>
+                <td>Centra el servo (90°) automáticamente al final del algoritmo para estar listo en futuras detecciones.</td>
+                <td>El robot sigue avanzando con el "cuello" girado.</td>
+            </tr>
+            <tr>
+                <td><strong>Aislamiento Lógico</strong></td>
+                <td>Programa toda la secuencia de decisión de manera modular, sin interferir con el avance regular.</td>
+                <td>La secuencia interfiere con el movimiento básico, haciendo que el robot avance temblando.</td>
+            </tr>
+            <tr>
+                <td><strong>Claridad de Variables</strong></td>
+                <td>Asigna tipos de datos adecuados (<code>int</code> para las distancias ultrasónicas devueltas en centímetros).</td>
+                <td>Declara tipos de datos erróneos (ej. <code>bool</code> para distancias).</td>
+            </tr>
+        </table>
+
+        <h3>IV. Análisis Teórico (6 pts)</h3>
+        <div class="question-box">
+            <p><strong>1. ¿Por qué es matemáticamente obligatorio darle un comando <code>pausa()</code> al microcontrolador justo después de mandar a mover el Servomotor a 135°? (3 pts)</strong></p>
+            <div class="line"></div><div class="line"></div>
+        </div>
+        <div class="question-box">
+            <p><strong>2. El sonido rebota diferente según el material. ¿Cómo reaccionará el sensor Ultrasónico si el obstáculo en frente es un trozo de espuma absorbente acústica en lugar de madera? (3 pts)</strong></p>
+            <div class="line"></div><div class="line"></div>
+        </div>
+
+        <div class="signature">
+            <div class="signature-line">Firma del Instructor Evaluador</div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1000 2000">
+            <rect width="1000" height="2000" fill="#fff" />
+
+            <!-- Header -->
+            <image href="../Logos/logo_fi.png" x="20" y="15" width="180" height="60" preserveAspectRatio="xMinYMid meet" />
+            <image href="../Logos/logo_ras.png" x="220" y="15" width="200" height="60" preserveAspectRatio="xMinYMid meet" />
+            <text x="960" y="50" text-anchor="end" font-family="Arial" font-size="20" fill="#1a2744"
+                font-weight="bold">Pista 5 — Zigzag y Ortogonales</text>
+            <text x="960" y="75" text-anchor="end" font-family="Arial" font-size="16" fill="#999">100 × 200 cm</text>
+
+            <!-- Zig-Zag & Square Waves -->
+            <path d="
+                M 500 1800
+                L 500 1600
+                L 200 1600
+                L 200 1300
+                L 500 1300
+                L 500 1100
+                L 800 900
+                L 500 700
+                L 500 500
+                L 300 500
+                L 300 300
+                L 500 300
+                L 500 200
+            " fill="none" stroke="#000" stroke-width="28" stroke-linejoin="round" stroke-linecap="square" />
+
+            <!-- Markers -->
+            <rect x="460" y="1800" width="80" height="80" fill="#ef4444" rx="4" />
+            <text x="500" y="1855" text-anchor="middle" fill="#fff" font-family="Arial" font-size="32"
+                font-weight="bold">S</text>
+
+            <rect x="460" y="120" width="80" height="80" fill="#ef4444" rx="4" />
+            <!-- Logo omnic y SRA -->
+            <text x="830" y="1955" text-anchor="end" font-family="Arial" font-size="9" fill="#bbb">SRA UdeC</text>
+            <text x="920" y="1955" text-anchor="end" font-family="Arial" font-size="10" fill="#999"
+                font-weight="bold">U05</text>
+
+            <!-- Footer -->
+            <text x="20" y="1990" font-family="Arial" font-size="9" fill="#ccc">SRA-005 · Sociedad de Robótica ·
+                Universidad de Concepción</text>
+        </svg>

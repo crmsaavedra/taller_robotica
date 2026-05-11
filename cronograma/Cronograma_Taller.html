@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cronograma - Operación IROH</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f1f5f9; color: #1e293b; margin: 0; padding: 40px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 50px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .header { text-align: center; border-bottom: 3px solid #00979D; padding-bottom: 20px; margin-bottom: 40px; }
+        h1 { color: #1e293b; margin: 0; font-size: 28px; }
+        h3 { color: #64748b; margin-top: 5px; font-weight: 400; }
+        
+        .day-section { margin-bottom: 50px; }
+        .day-header { background: #1e293b; color: white; padding: 15px 25px; border-radius: 8px 8px 0 0; display: flex; justify-content: space-between; align-items: center; }
+        .day-header h2 { margin: 0; font-size: 20px; }
+        .day-header span { background: #E47128; padding: 5px 12px; border-radius: 20px; font-size: 14px; font-weight: 600; }
+        
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 15px 25px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        td:first-child { width: 150px; font-weight: 600; color: #00979D; }
+        td:nth-child(2) { width: 100px; font-weight: 600; color: #64748b; }
+        tr:last-child td { border-bottom: none; }
+        
+        .break-row td { background-color: #fff7ed; color: #ea580c !important; font-style: italic; }
+        .eval-row td { background-color: #f0fdf4; color: #16a34a !important; font-weight: 600; }
+        @media print {
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            @page { size: A4; margin: 20mm; }
+            body { padding: 0; margin: 0; background-color: #ffffff; }
+            .container { box-shadow: none; max-width: 100%; padding: 0; }
+            table { page-break-inside: auto; }
+            tr { page-break-inside: avoid; page-break-after: auto; }
+            h2, h3, .day-header { page-break-after: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-imgs" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <img src="../Logos/logo_fi.png" alt="FI Logo" style="height: 60px; object-fit: contain;">
+            <img src="../Logos/logo_ras.png" alt="RAS Logo" style="height: 60px; object-fit: contain;">
+        </div>
+        <div class="header">
+            <h1>Cronograma Oficial de Sesiones</h1>
+            <h3>Bootcamp de Robótica Autónoma: Operación IROH</h3>
+            <p style="color: #94a3b8; font-size: 14px;"><i class="fa-solid fa-clock"></i> Horario: 09:00 a 13:00 hrs (4 Horas)</p>
+        </div>
+
+        <!-- DIA 1 -->
+        <div class="day-section">
+            <div class="day-header">
+                <h2>Día 1: Introducción, Anatomía y Movimientos</h2>
+                <span>Módulo Teórico/Práctico</span>
+            </div>
+            <table>
+                <tr><td>09:00 - 09:30</td><td>30 min</td><td>Bienvenida, Organización de Equipos y Reglas del Laboratorio.</td></tr>
+                <tr><td>09:30 - 10:30</td><td>60 min</td><td>Teoría: ¿Qué es un robot?, Anatomía de IROH y Sintaxis C++ en Arduino.</td></tr>
+                <tr><td>10:30 - 11:00</td><td>30 min</td><td>Actividad Intermedia Guiada: Compilación y Rutina Secuencial.</td></tr>
+                <tr class="break-row"><td>11:00 - 11:15</td><td>15 min</td><td><i class="fa-solid fa-mug-hot"></i> Coffee Break</td></tr>
+                <tr><td>11:15 - 12:30</td><td>75 min</td><td><strong>Laboratorio Final 1:</strong> Pista Espiral (Dead Reckoning).</td></tr>
+                <tr class="eval-row"><td>12:30 - 13:00</td><td>30 min</td><td><i class="fa-solid fa-clipboard-check"></i> Evaluación (Pauta 1) y Retroalimentación Técnica.</td></tr>
+            </table>
+        </div>
+
+        <!-- DIA 2 -->
+        <div class="day-section">
+            <div class="day-header">
+                <h2>Día 2: Lógica Computacional y Condicionales</h2>
+                <span>Módulo de Variables</span>
+            </div>
+            <table>
+                <tr><td>09:00 - 09:15</td><td>15 min</td><td>Resumen del Día 1 y Corrección de Bugs comunes.</td></tr>
+                <tr><td>09:15 - 10:15</td><td>60 min</td><td>Teoría: Lógica Booleana, Variables Digitales y Condicionales (If/Else).</td></tr>
+                <tr><td>10:15 - 11:00</td><td>45 min</td><td>Actividad Intermedia Guiada: Control de Tráfico.</td></tr>
+                <tr class="break-row"><td>11:00 - 11:15</td><td>15 min</td><td><i class="fa-solid fa-mug-hot"></i> Coffee Break</td></tr>
+                <tr><td>11:15 - 12:30</td><td>75 min</td><td><strong>Laboratorio Final 2:</strong> Evasión de Colisión Interactiva.</td></tr>
+                <tr class="eval-row"><td>12:30 - 13:00</td><td>30 min</td><td><i class="fa-solid fa-clipboard-check"></i> Evaluación (Pauta 2) y Reflexión de Inercia Física.</td></tr>
+            </table>
+        </div>
+
+        <!-- DIA 3 -->
+        <div class="day-section">
+            <div class="day-header">
+                <h2>Día 3: Señales Análogas y Pantallas</h2>
+                <span>Módulo de Calibración</span>
+            </div>
+            <table>
+                <tr><td>09:00 - 09:15</td><td>15 min</td><td>Resumen del Día 2 y Conceptos de Reflexión de Luz.</td></tr>
+                <tr><td>09:15 - 10:15</td><td>60 min</td><td>Teoría: Mundo Análogo vs Digital, Impresión en LCD y Umbrales.</td></tr>
+                <tr><td>10:15 - 11:00</td><td>45 min</td><td>Actividad Intermedia Guiada: Calibrador Ambiental Analógico.</td></tr>
+                <tr class="break-row"><td>11:00 - 11:15</td><td>15 min</td><td><i class="fa-solid fa-mug-hot"></i> Coffee Break</td></tr>
+                <tr><td>11:15 - 12:30</td><td>75 min</td><td><strong>Laboratorio Final 3:</strong> El Gran Premio Asimétrico (Sigue Líneas).</td></tr>
+                <tr class="eval-row"><td>12:30 - 13:00</td><td>30 min</td><td><i class="fa-solid fa-clipboard-check"></i> Evaluación (Pauta 3) y Lógica Diferencial.</td></tr>
+            </table>
+        </div>
+
+        <!-- DIA 4 -->
+        <div class="day-section">
+            <div class="day-header">
+                <h2>Día 4: Sonar Ultrasónico y Radares</h2>
+                <span>Módulo 3D y Matemáticas</span>
+            </div>
+            <table>
+                <tr><td>09:00 - 09:15</td><td>15 min</td><td>Resumen del Día 3 y Problemática de la "Ceguera Frontal".</td></tr>
+                <tr><td>09:15 - 10:15</td><td>60 min</td><td>Teoría: Física del Sonido, Servomotores y Memoria de Variables.</td></tr>
+                <tr><td>10:15 - 11:00</td><td>45 min</td><td>Actividad Intermedia Guiada: Escaneo Angular y Radar Básico.</td></tr>
+                <tr class="break-row"><td>11:00 - 11:15</td><td>15 min</td><td><i class="fa-solid fa-mug-hot"></i> Coffee Break</td></tr>
+                <tr><td>11:15 - 12:30</td><td>75 min</td><td><strong>Laboratorio Final 4:</strong> Callejón de la Decisión.</td></tr>
+                <tr class="eval-row"><td>12:30 - 13:00</td><td>30 min</td><td><i class="fa-solid fa-clipboard-check"></i> Evaluación (Pauta 4) y Análisis Relacional.</td></tr>
+            </table>
+        </div>
+
+        <!-- DIA 5 -->
+        <div class="day-section">
+            <div class="day-header">
+                <h2>Día 5: Histéresis y Desafío Autónomo</h2>
+                <span>Módulo de Fusión Sensorial</span>
+            </div>
+            <table>
+                <tr><td>09:00 - 09:15</td><td>15 min</td><td>Resumen del Día 4 y Concepto de Jittering.</td></tr>
+                <tr><td>09:15 - 10:15</td><td>60 min</td><td>Teoría: Teoría de Control (Histéresis) y Conflictos Algorítmicos.</td></tr>
+                <tr><td>10:15 - 11:00</td><td>45 min</td><td>Pruebas de Integración y Debugging de Hardware.</td></tr>
+                <tr class="break-row"><td>11:00 - 11:15</td><td>15 min</td><td><i class="fa-solid fa-mug-hot"></i> Coffee Break</td></tr>
+                <tr><td>11:15 - 12:30</td><td>75 min</td><td><strong>Laboratorio Final 5:</strong> El Gran Desafío Autónomo (Pista 5 y 6).</td></tr>
+                <tr class="eval-row"><td>12:30 - 13:00</td><td>30 min</td><td><i class="fa-solid fa-trophy"></i> Evaluación (Pauta 5), Premiación y Cierre del Bootcamp.</td></tr>
+            </table>
+        </div>
+
+    </div>
+</body>
+</html>

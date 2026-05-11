@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pauta de Evaluación - Día 3</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f8fafc; color: #1e293b; margin: 0; padding: 40px; }
+        .container { max-width: 950px; margin: 0 auto; background: white; padding: 50px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .header-imgs { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 3px solid #00979D; padding-bottom: 15px; }
+        .header-imgs img { height: 60px; object-fit: contain; }
+        .title-section { text-align: center; margin-bottom: 30px; }
+        h1 { color: #1e293b; margin: 0; font-size: 26px; }
+        h3 { color: #64748b; margin-top: 5px; font-weight: 400; }
+        h2 { color: #E47128; margin-top: 40px; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; }
+        .student-info { border: 1px solid #cbd5e1; padding: 20px; border-radius: 8px; background: #f8fafc; margin-bottom: 30px; }
+        .student-info p { margin: 10px 0; font-size: 15px; }
+        code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #0f172a; font-family: monospace; font-size: 14px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 30px; font-size: 14px; }
+        th, td { padding: 12px; text-align: left; border: 1px solid #cbd5e1; line-height: 1.5; }
+        th { background-color: #f1f5f9; color: #1e293b; font-weight: 600; text-align: center; }
+        .pts-3 { color: #16a34a; }
+        .pts-2 { color: #d97706; }
+        .pts-0 { color: #dc2626; }
+        .question-box { margin-bottom: 25px; }
+        .line { border-bottom: 1px solid #94a3b8; height: 30px; margin-top: 10px; }
+        .signature { margin-top: 60px; text-align: center; width: 300px; float: right; }
+        .signature-line { border-top: 1px solid #1e293b; padding-top: 10px; margin-top: 40px; font-weight: 600; }
+        .clearfix::after { content: ""; clear: both; display: table; }
+        @media print {
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            @page { size: A4; margin: 20mm; }
+            body { padding: 0; margin: 0; background-color: #ffffff; }
+            .container { box-shadow: none; max-width: 100%; padding: 0; }
+            table { page-break-inside: auto; }
+            tr { page-break-inside: avoid; page-break-after: auto; }
+            h2, h3 { page-break-after: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container clearfix">
+        <div class="header-imgs">
+            <img src="../Logos/logo_fi.png" alt="FI Logo">
+            <img src="../Logos/logo_ras.png" alt="RAS Logo">
+        </div>
+        <div class="title-section">
+            <h1>Instrumento de Evaluación Práctica</h1>
+            <h3>Bootcamp de Robótica Autónoma: Operación IROH</h3>
+        </div>
+        
+        <div class="student-info">
+            <p><strong>Nombres del Equipo:</strong> ____________________________________________________________________</p>
+            <p><strong>Fecha:</strong> ___/___/2026 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Mesa/Robot N°:</strong> _______ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Puntaje Total Obtenido:</strong> _____ / 24 pts</p>
+            <p><strong>Instructor Evaluador:</strong> _________________________________________________________________</p>
+        </div>
+
+        <h2>Laboratorio 3: El Gran Premio Asimétrico</h2>
+        
+        <h3>I. Instrucciones Generales</h3>
+        <ul style="font-size: 14px; line-height: 1.6; color: #334155;">
+            <li>El equipo dispone de <strong>60 minutos</strong>.</li>
+            <li>Se deben usar lecturas <strong>análogas</strong> (valores de 0 a 1023) para crear un algoritmo de seguimiento de línea suave.</li>
+            <li>El robot debe correr en la Pista 3 y dar 3 vueltas completas en el menor tiempo posible sin salirse.</li>
+        </ul>
+
+        <h3>II. Rúbrica de Desempeño Físico (12 pts)</h3>
+        <table>
+            <tr>
+                <th style="width: 25%;">Criterio</th>
+                <th class="pts-3" style="width: 25%;">Logrado (3 pts)</th>
+                <th class="pts-2" style="width: 25%;">Parcialmente (2 pts)</th>
+                <th class="pts-0" style="width: 25%;">No Logrado (0 pts)</th>
+            </tr>
+            <tr>
+                <td><strong>1. Calibración del Umbral</strong></td>
+                <td>Imprime datos en LCD/Serial y calcula un <code>umbral</code> matemático perfecto adaptado a la luz del ambiente.</td>
+                <td>Usa valores al azar o por ensayo y error sin comprender el mapeo de luz.</td>
+                <td>Trata las lecturas análogas como digitales (true/false) arruinando la resolución.</td>
+            </tr>
+            <tr>
+                <td><strong>2. Jerarquía de Condiciones</strong></td>
+                <td>Codifica una estructura <code>if / else if / else</code> priorizando correcciones laterales por sobre el avance central.</td>
+                <td>Usa bloques <code>if</code> desconectados, haciendo que el procesador evalúe estados contradictorios al mismo tiempo.</td>
+                <td>No hay estructura jerárquica clara.</td>
+            </tr>
+            <tr>
+                <td><strong>3. Corrección Diferencial</strong></td>
+                <td>Para corregir el rumbo, ralentiza un motor en vez de detenerlo por completo, creando curvas fluidas y rápidas.</td>
+                <td>Usa frenados absolutos (ej. detener rueda derecha), causando un movimiento tembloroso y brusco.</td>
+                <td>Las ruedas giran en sentidos opuestos perdiendo todo avance inercial.</td>
+            </tr>
+            <tr>
+                <td><strong>4. Rendimiento en Curvas Cerradas</strong></td>
+                <td>Completa la curva más cerrada del riñón asimétrico manteniendo velocidad promedio superior al 60%.</td>
+                <td>Cruza la curva cerrada pero extremadamente lento para evitar salirse por la tangente.</td>
+                <td>El robot abandona la línea en curvas debido a mala jerarquía de sensores.</td>
+            </tr>
+        </table>
+
+        <h3>III. Buenas Prácticas de Programación (6 pts)</h3>
+        <table>
+            <tr>
+                <th style="width: 33%;">Criterio</th>
+                <th style="width: 33%;">Cumple (2 pts)</th>
+                <th style="width: 33%;">No Cumple (0 pts)</th>
+            </tr>
+            <tr>
+                <td><strong>Control de Hardware Visual</strong></td>
+                <td>Usa correctamente el hardware de depuración visual (Pantalla LCD o Monitor Serie) para visualizar las lecturas de los 3 sensores.</td>
+                <td>Desconoce cómo usar pantallas o depuración para encontrar problemas físicos.</td>
+            </tr>
+            <tr>
+                <td><strong>Estructura Limpia</strong></td>
+                <td>Respeta rígidamente la sangría (indentación) dentro del nido de sentencias <code>else if</code>.</td>
+                <td>Todo el código está en una sola columna, haciendo imposible leer dónde termina cada bloque lógico.</td>
+            </tr>
+            <tr>
+                <td><strong>Optimización de Lógica</strong></td>
+                <td>Entiende que el último <code>else</code> cubre por defecto la condición de "centrado en línea blanca".</td>
+                <td>Escribe condiciones redundantes e innecesarias para casos por defecto.</td>
+            </tr>
+        </table>
+
+        <h3>IV. Análisis Teórico (6 pts)</h3>
+        <div class="question-box">
+            <p><strong>1. ¿Por qué es más eficiente en robótica competitiva usar un <code>else if</code> en lugar de muchos bloques <code>if</code> independientes seguidos? (3 pts)</strong></p>
+            <div class="line"></div><div class="line"></div>
+        </div>
+        <div class="question-box">
+            <p><strong>2. Si una luz led muy potente ilumina la pista de prueba desde un costado, ¿cómo afectará esto al concepto del "Umbral" estático? (3 pts)</strong></p>
+            <div class="line"></div><div class="line"></div>
+        </div>
+
+        <div class="signature">
+            <div class="signature-line">Firma del Instructor Evaluador</div>
+        </div>
+    </div>
+</body>
+</html>
